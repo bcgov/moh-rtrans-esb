@@ -69,12 +69,20 @@ resolve_cluster() {
 # Returns: namespace tools-namespace imagestream env-tag expected-server
 resolve_env() {
   case "$1" in
-    silver-dev)  echo "c5839f-dev c5839f-tools rtrans-esb-dev dev https://api.silver.devops.gov.bc.ca:6443" ;;
+    #                  TARGET_NS  TOOLS_NS TARGET_IS_(name) ENV_TAG CONTAINER_NAME EXPECTED_SERVER
+    silver-dev)  echo "c5839f-dev  c5839f-tools rtrans-esb-dev  dev https://api.silver.devops.gov.bc.ca:6443" ;;
     silver-test) echo "c5839f-test c5839f-tools rtrans-esb-test test https://api.silver.devops.gov.bc.ca:6443" ;;
-    silver-sbx)  echo "c5839f-test c5839f-tools rtrans-esb-sbx sbx https://api.silver.devops.gov.bc.ca:6443" ;;
-    silver-prod) echo "c5839f-prod c5839f-tools rtrans-esb prod https://api.silver.devops.gov.bc.ca:6443" ;;
-    gold-prod)   echo "c8d6f2-prod c8d6f2-tools rtrans-esb prod https://api.gold.devops.gov.bc.ca:6443" ;;
-    gold-dr)     echo "c8d6f2-prod c8d6f2-tools rtrans-esb prod https://api.golddr.devops.gov.bc.ca:6443" ;;
+    silver-sbx)  echo "c5839f-test c5839f-tools rtrans-esb-sbx  sbx https://api.silver.devops.gov.bc.ca:6443" ;;
+    silver-prod) echo "c5839f-prod c5839f-tools rtrans-esb      prod https://api.silver.devops.gov.bc.ca:6443" ;;
+    gold-prod)   echo "c8d6f2-prod c8d6f2-tools rtrans-esb      prod https://api.gold.devops.gov.bc.ca:6443" ;;
+    gold-dr)     echo "c8d6f2-prod c8d6f2-tools rtrans-esb      prod https://api.golddr.devops.gov.bc.ca:6443" ;;
+    # doesn't exist:
+    #gold-dev)    echo "c8d6f2-dev  c8d6f2-tools rtrans-esb-dev  dev  https://api.gold.devops.gov.bc.ca:6443" ;;
+    #gold-trn)    echo "c8d6f2-test c8d6f2-tools rtrans-esb-trn  trn  https://api.gold.devops.gov.bc.ca:6443" ;;
+    #gold-vc1)    echo "c8d6f2-test c8d6f2-tools rtrans-esb-vc1  vc1  https://api.gold.devops.gov.bc.ca:6443" ;;
+    #gold-dr-dev) echo "c8d6f2-dev  c8d6f2-tools rtrans-esb-dev  dev  https://api.golddr.devops.gov.bc.ca:6443" ;;
+    #gold-dr-trn) echo "c8d6f2-test c8d6f2-tools rtrans-esb-trn  trn  https://api.golddr.devops.gov.bc.ca:6443" ;;
+    #gold-dr-vc1) echo "c8d6f2-test c8d6f2-tools rtrans-esb-vc1  vc1  https://api.golddr.devops.gov.bc.ca:6443" ;;
     *)
       echo "Unknown environment: $1" >&2
       echo "Valid: silver-dev, silver-test, silver-sbx, silver-prod, gold-prod, gold-dr" >&2
